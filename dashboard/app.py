@@ -330,7 +330,7 @@ def main():
                 color_discrete_sequence=['#1f77b4']
             )
             fig.update_layout(showlegend=False, height=400)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, key="overview_potency_hist")
         
         with col2:
             st.subheader("Assay Format Breakdown")
@@ -342,7 +342,7 @@ def main():
                 color_discrete_sequence=px.colors.qualitative.Set2
             )
             fig.update_layout(height=400)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, key="overview_format_pie")
         
         col3, col4 = st.columns(2)
         
@@ -357,7 +357,7 @@ def main():
                     color='Count', color_continuous_scale='Blues'
                 )
                 fig.update_layout(height=400, showlegend=False)
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, use_container_width=True, key="overview_cellline_bar")
         
         with col4:
             st.subheader("Developability Summary")
@@ -378,7 +378,7 @@ def main():
         # Standard type comparison
         st.subheader("Potency by Activity Type")
         fig = create_standard_type_violin(filtered_df)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key="overview_violin")
     
     # Tab 2: SAR Explorer
     with tab2:
@@ -405,14 +405,14 @@ def main():
                     height=500
                 )
                 fig.update_traces(marker=dict(opacity=0.7, line=dict(width=0.5, color='white')))
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, use_container_width=True, key="sar_scatter")
             else:
                 st.warning("No data for selected axes.")
         
         # Potency vs Developability
         st.subheader("Potency vs Developability")
         fig = create_potency_vs_dev_scatter(filtered_df)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key="sar_potency_dev")
         
         # SAR table for selected points
         st.subheader("Top Compounds by Potency")
@@ -437,7 +437,7 @@ def main():
                 labels={'assay_format': 'Assay Format', 'pX': 'pX'}
             )
             fig.update_layout(showlegend=False, height=400)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, key="assay_box")
         
         with col2:
             st.markdown("**BAO Format Coverage**")
@@ -450,12 +450,12 @@ def main():
                     color='Count', color_continuous_scale='Viridis'
                 )
                 fig.update_layout(height=400, showlegend=False)
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, use_container_width=True, key="assay_bao_bar")
         
         # Assay Format vs Cell Line Heatmap
         st.subheader("Assay Format vs Cell Line")
         fig = create_assay_format_cellline_heatmap(filtered_df)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key="assay_heatmap")
         
         # Readout methods
         if 'readout_methods_str' in filtered_df.columns:
@@ -472,7 +472,7 @@ def main():
                     color='Count', color_continuous_scale='Plasma'
                 )
                 fig.update_layout(height=400, showlegend=False)
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, use_container_width=True, key="assay_readout_bar")
         
         # Cellosaurus mapping
         if 'cellosaurus_id' in filtered_df.columns:
@@ -502,7 +502,7 @@ def main():
             with col1:
                 st.markdown("**Developability Radar**")
                 radar_fig = create_developability_radar(selected_row)
-                st.plotly_chart(radar_fig, use_container_width=True)
+                st.plotly_chart(radar_fig, use_container_width=True, key="dev_radar")
                 
                 # Show raw flags
                 st.markdown("**Flags**")
@@ -541,7 +541,7 @@ def main():
         col1, col2 = st.columns(2)
         with col1:
             fig = create_potency_vs_dev_scatter(filtered_df)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, key="dev_scatter")
         with col2:
             # Flag counts
             dev_cols = ['pains_alert', 'ro5_pass', 'solubility_risk', 'permeability_risk', 'bbb_risk', 'chirality_risk']
