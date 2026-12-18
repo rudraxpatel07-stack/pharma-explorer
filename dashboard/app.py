@@ -226,14 +226,20 @@ def main():
     curated_dir = Path("data/curated")
     parquet_files = list(curated_dir.glob("*.parquet")) if curated_dir.exists() else []
     
-    if not parquet_files:
+    # Fallback: check for sample data
+    sample_dir = Path("sample_data")
+    sample_files = list(sample_dir.glob("*.parquet")) if sample_dir.exists() else []
+    
+    if not parquet_files and not sample_files:
         st.error("No curated parquet files found in `data/curated/`. Run the pipeline first.")
         st.code("python -m scripts.curate_cli --target EGFR --output data/curated/EGFR_curated.parquet")
         return
     
+    # Combine both sources
+    all_files = parquet_files + sample_files
     selected_file = st.sidebar.selectbox(
         "Select curated dataset",
-        options=parquet_files,
+        options=all_files,
         format_func=lambda x: x.name
     )
     
