@@ -222,16 +222,22 @@ def main():
     # Sidebar: Data source
     st.sidebar.header("📁 Data Source")
     
+    # Get project root (parent of dashboard/)
+    project_root = Path(__file__).parent.parent
+    
     # Default to latest curated file
-    curated_dir = Path("data/curated")
+    curated_dir = project_root / "data" / "curated"
     parquet_files = list(curated_dir.glob("*.parquet")) if curated_dir.exists() else []
     
     # Fallback: check for sample data
-    sample_dir = Path("sample_data")
+    sample_dir = project_root / "sample_data"
     sample_files = list(sample_dir.glob("*.parquet")) if sample_dir.exists() else []
     
+    # Debug: show what's found
+    st.sidebar.caption(f"Found: {len(parquet_files)} curated, {len(sample_files)} sample")
+    
     if not parquet_files and not sample_files:
-        st.error("No curated parquet files found in `data/curated/`. Run the pipeline first.")
+        st.error("No curated parquet files found in `data/curated/` or `sample_data/`.")
         st.code("python -m scripts.curate_cli --target EGFR --output data/curated/EGFR_curated.parquet")
         return
     
