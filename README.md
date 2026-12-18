@@ -22,11 +22,11 @@ flowchart LR
     A[ChEMBL API] --> B[Ingestion Engine]
     B --> C[Raw Parquet]
     C --> D[Curation Pipeline]
-    D --> E[Units\n(nM/pX)]
-    D --> F[Structures\n(RDKit clean/dedup)]
-    D --> G[Assays\n(cell line, readout, BAO)]
-    D --> H[Developability\n(PAINS, Ro5, solubility...)]
-    D --> I[Ontology\n(BAO, Cellosaurus, readouts)]
+    D --> E[Units (nM/pX)]
+    D --> F[Structures (RDKit clean/dedup)]
+    D --> G[Assays (cell line, readout, BAO)]
+    D --> H[Developability (PAINS, Ro5, solubility...)]
+    D --> I[Ontology (BAO, Cellosaurus, readouts)]
     E & F & G & H & I --> J[Curated Parquet]
     J --> K[Export Module]
     K --> L[CSV/Excel/JSON/SDF/TSV]
@@ -113,7 +113,10 @@ pytest tests/test_curate.py -v
 
 ## 🔗 Live Demo
 
-👉 **[Streamlit Dashboard](https://yourname-pharma-explorer.streamlit.app)**
+> **⚠️ Demo Notice:** This deployment uses sample data for **EGFR only** (60 records) to demonstrate the dashboard functionality. 
+> Run the full pipeline locally for any target (BRAF, CDK2, PARP1, etc.) and generate your own curated datasets.
+
+👉 **[Streamlit Dashboard](https://pharma-explorer-h3maj6rtewqg5dsvg8mzp5.streamlit.app)**
 
 ---
 
